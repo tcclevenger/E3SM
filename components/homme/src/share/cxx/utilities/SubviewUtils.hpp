@@ -23,7 +23,7 @@ template <typename ScalarType, int DIM1, typename MemSpace,
           typename... Properties>
 KOKKOS_INLINE_FUNCTION ViewUnmanaged<ScalarType[DIM1], MemSpace>
 subview(ViewType<ScalarType * [DIM1], MemSpace, Properties...> v_in, int ie) {
-  return Kokkos::subview(v_in, ie, Kokkos::ALL);
+  return ViewUnmanaged<ScalarType[DIM1], MemSpace>(v_in, ie, Kokkos::ALL);
 }
 
 template <typename ScalarType, int DIM1, int DIM2, typename MemSpace,
@@ -31,7 +31,7 @@ template <typename ScalarType, int DIM1, int DIM2, typename MemSpace,
 KOKKOS_INLINE_FUNCTION ViewUnmanaged<ScalarType[DIM2], MemSpace>
 subview(ViewType<ScalarType[DIM1][DIM2], MemSpace, Properties...> v_in,
         int idx_1) {
-  return Kokkos::subview(v_in, idx_1, Kokkos::ALL);
+  return ViewUnmanaged<ScalarType[DIM2], MemSpace>(v_in, idx_1, Kokkos::ALL);
 }
 
 template <typename ScalarType, int DIM1, int DIM2, typename MemSpace,
@@ -39,7 +39,7 @@ template <typename ScalarType, int DIM1, int DIM2, typename MemSpace,
 KOKKOS_INLINE_FUNCTION ViewUnmanaged<ScalarType[DIM1][DIM2], MemSpace>
 subview(ViewType<ScalarType * [DIM1][DIM2], MemSpace, Properties...> v_in,
         int ie) {
-  return Kokkos::subview(v_in, ie, Kokkos::ALL, Kokkos::ALL);
+  return ViewUnmanaged<ScalarType[DIM1][DIM2], MemSpace>(v_in, ie, Kokkos::ALL, Kokkos::ALL);
 }
 
 template <typename ScalarType, int DIM1, int DIM2, typename MemSpace,
@@ -47,7 +47,7 @@ template <typename ScalarType, int DIM1, int DIM2, typename MemSpace,
 KOKKOS_INLINE_FUNCTION ViewUnmanaged<ScalarType[DIM2], MemSpace>
 subview(ViewType<ScalarType * [DIM1][DIM2], MemSpace, Properties...> v_in,
         int idx_0, const int idx_1) {
-  return Kokkos::subview(v_in, idx_0, idx_1, Kokkos::ALL);
+  return ViewUnmanaged<ScalarType[DIM2], MemSpace>(v_in, idx_0, idx_1, Kokkos::ALL);
 }
 
 template <typename ScalarType, int DIM1, int DIM2, int DIM3, typename MemSpace,
@@ -55,7 +55,7 @@ template <typename ScalarType, int DIM1, int DIM2, int DIM3, typename MemSpace,
 KOKKOS_INLINE_FUNCTION ViewUnmanaged<ScalarType[DIM3], MemSpace>
 subview(ViewType<ScalarType[DIM1][DIM2][DIM3], MemSpace, Properties...> v_in,
         int idx_1, int idx_2) {
-  return Kokkos::subview(v_in, idx_1, idx_2, Kokkos::ALL);
+  return ViewUnmanaged<ScalarType[DIM3], MemSpace>(v_in, idx_1, idx_2, Kokkos::ALL);
 }
 
 template <typename ScalarType, int DIM1, int DIM2, int DIM3, typename MemSpace,
@@ -63,7 +63,7 @@ template <typename ScalarType, int DIM1, int DIM2, int DIM3, typename MemSpace,
 KOKKOS_INLINE_FUNCTION ViewUnmanaged<ScalarType[DIM1][DIM2][DIM3], MemSpace>
 subview(ViewType<ScalarType * [DIM1][DIM2][DIM3], MemSpace, Properties...> v_in,
         int ie) {
-  return Kokkos::subview(v_in, ie, Kokkos::ALL, Kokkos::ALL, Kokkos::ALL);
+  return ViewUnmanaged<ScalarType[DIM1][DIM2][DIM3], MemSpace>(v_in, ie, Kokkos::ALL, Kokkos::ALL, Kokkos::ALL);
 }
 
 template <typename ScalarType, int DIM1, int DIM2, int DIM3, typename MemSpace,
@@ -71,7 +71,7 @@ template <typename ScalarType, int DIM1, int DIM2, int DIM3, typename MemSpace,
 KOKKOS_INLINE_FUNCTION ViewUnmanaged<ScalarType[DIM2][DIM3], MemSpace>
 subview(ViewType<ScalarType * [DIM1][DIM2][DIM3], MemSpace, Properties...> v_in,
         int ie, int idim1) {
-  return Kokkos::subview(v_in, ie, idim1, Kokkos::ALL, Kokkos::ALL);
+  return ViewUnmanaged<ScalarType[DIM2][DIM3], MemSpace>(v_in, ie, idim1, Kokkos::ALL, Kokkos::ALL);
 }
 
 template <typename ScalarType, int DIM1, int DIM2, int DIM3, typename MemSpace,
@@ -79,7 +79,7 @@ template <typename ScalarType, int DIM1, int DIM2, int DIM3, typename MemSpace,
 KOKKOS_INLINE_FUNCTION ViewUnmanaged<ScalarType[DIM3], MemSpace>
 subview(ViewType<ScalarType * [DIM1][DIM2][DIM3], MemSpace, Properties...> v_in,
         int ie, int idim1, int idim2) {
-  return Kokkos::subview(v_in, ie, idim1, idim2, Kokkos::ALL);
+  return ViewUnmanaged<ScalarType[DIM3], MemSpace>(v_in, ie, idim1, idim2, Kokkos::ALL);
 }
 
 template <typename ScalarType, int DIM1, int DIM2, int DIM3, int DIM4,
@@ -88,7 +88,7 @@ KOKKOS_INLINE_FUNCTION
 ViewUnmanaged<ScalarType[DIM1][DIM2][DIM3][DIM4], MemSpace>
 subview(ViewType<ScalarType * [DIM1][DIM2][DIM3][DIM4], MemSpace, Properties...>
             v_in, int ie) {
-  return Kokkos::subview(v_in, ie, Kokkos::ALL, Kokkos::ALL, Kokkos::ALL,
+  return ViewUnmanaged<ScalarType[DIM1][DIM2][DIM3][DIM4], MemSpace>(v_in, ie, Kokkos::ALL, Kokkos::ALL, Kokkos::ALL,
                          Kokkos::ALL);
 }
 
@@ -98,7 +98,7 @@ KOKKOS_INLINE_FUNCTION ViewUnmanaged<ScalarType[DIM2][DIM3][DIM4], MemSpace>
 subview(
     ViewType<ScalarType[DIM1][DIM2][DIM3][DIM4], MemSpace, Properties...> v_in,
     int var) {
-  return Kokkos::subview(v_in, var, Kokkos::ALL, Kokkos::ALL, Kokkos::ALL);
+  return ViewUnmanaged<ScalarType[DIM2][DIM3][DIM4], MemSpace>(v_in, var, Kokkos::ALL, Kokkos::ALL, Kokkos::ALL);
 }
 
 template <typename ScalarType, int DIM1, int DIM2, int DIM3, int DIM4,
@@ -106,7 +106,7 @@ template <typename ScalarType, int DIM1, int DIM2, int DIM3, int DIM4,
 KOKKOS_INLINE_FUNCTION ViewUnmanaged<ScalarType[DIM4], MemSpace>
 subview(ViewType<ScalarType [DIM1][DIM2][DIM3][DIM4], MemSpace, Properties...>
             v_in, int idim1, int idim2, int idim3) {
-  return Kokkos::subview(v_in, idim1, idim2, idim3, Kokkos::ALL);
+  return ViewUnmanaged<ScalarType[DIM4], MemSpace>(v_in, idim1, idim2, idim3, Kokkos::ALL);
 }
 
 
@@ -115,7 +115,7 @@ template <typename ScalarType, int DIM1, int DIM2, int DIM3, int DIM4,
 KOKKOS_INLINE_FUNCTION ViewUnmanaged<ScalarType[DIM4], MemSpace>
 subview(ViewType<ScalarType * [DIM1][DIM2][DIM3][DIM4], MemSpace, Properties...>
             v_in, int ie, int tl, int igp, int jgp) {
-  return Kokkos::subview(v_in, ie, tl, igp, jgp, Kokkos::ALL);
+  return ViewUnmanaged<ScalarType[DIM4], MemSpace>(v_in, ie, tl, igp, jgp, Kokkos::ALL);
 }
 
 template <typename ScalarType, int DIM1, int DIM2, int DIM3, int DIM4,
@@ -123,7 +123,7 @@ template <typename ScalarType, int DIM1, int DIM2, int DIM3, int DIM4,
 KOKKOS_INLINE_FUNCTION ViewUnmanaged<ScalarType[DIM2][DIM3][DIM4], MemSpace>
 subview(ViewType<ScalarType * [DIM1][DIM2][DIM3][DIM4], MemSpace, Properties...>
             v_in, int ie, int idim1) {
-  return Kokkos::subview(v_in, ie, idim1, Kokkos::ALL, Kokkos::ALL,
+  return ViewUnmanaged<ScalarType[DIM2][DIM3][DIM4], MemSpace>(v_in, ie, idim1, Kokkos::ALL, Kokkos::ALL,
                          Kokkos::ALL);
 }
 
@@ -132,7 +132,7 @@ template <typename ScalarType, int DIM1, int DIM2, int DIM3, int DIM4,
 KOKKOS_INLINE_FUNCTION ViewUnmanaged<ScalarType[DIM3][DIM4], MemSpace>
 subview(ViewType<ScalarType * [DIM1][DIM2][DIM3][DIM4], MemSpace, Properties...>
             v_in, int ie, int idim1, int idim2) {
-  return Kokkos::subview(v_in, ie, idim1, idim2, Kokkos::ALL, Kokkos::ALL);
+  return ViewUnmanaged<ScalarType[DIM3][DIM4], MemSpace>(v_in, ie, idim1, idim2, Kokkos::ALL, Kokkos::ALL);
 }
 
 template <typename ScalarType, int DIM1, int DIM2, int DIM3, int DIM4, int DIM5,
@@ -142,7 +142,7 @@ ViewUnmanaged<ScalarType[DIM1][DIM2][DIM3][DIM4][DIM5], MemSpace>
 subview(ViewType<ScalarType * [DIM1][DIM2][DIM3][DIM4][DIM5], MemSpace,
                  Properties...> v_in,
         int ie) {
-  return Kokkos::subview(v_in, ie, Kokkos::ALL, Kokkos::ALL, Kokkos::ALL,
+  return ViewUnmanaged<ScalarType[DIM1][DIM2][DIM3][DIM4][DIM5], MemSpace>(v_in, ie, Kokkos::ALL, Kokkos::ALL, Kokkos::ALL,
                          Kokkos::ALL, Kokkos::ALL);
 }
 
@@ -153,7 +153,7 @@ ViewUnmanaged<ScalarType[DIM2][DIM3][DIM4][DIM5], MemSpace>
 subview(ViewType<ScalarType * [DIM1][DIM2][DIM3][DIM4][DIM5], MemSpace,
                  Properties...> v_in,
         int ie, int idim1) {
-  return Kokkos::subview(v_in, ie, idim1, Kokkos::ALL, Kokkos::ALL,
+  return ViewUnmanaged<ScalarType[DIM2][DIM3][DIM4][DIM5], MemSpace>(v_in, ie, idim1, Kokkos::ALL, Kokkos::ALL,
                          Kokkos::ALL, Kokkos::ALL);
 }
 
@@ -163,7 +163,7 @@ KOKKOS_INLINE_FUNCTION ViewUnmanaged<ScalarType[DIM3][DIM4][DIM5], MemSpace>
 subview(ViewType<ScalarType * [DIM1][DIM2][DIM3][DIM4][DIM5], MemSpace,
                  Properties...> v_in,
         int ie, int idim1, int idim2) {
-  return Kokkos::subview(v_in, ie, idim1, idim2, Kokkos::ALL, Kokkos::ALL,
+  return ViewUnmanaged<ScalarType[DIM3][DIM4][DIM5], MemSpace>(v_in, ie, idim1, idim2, Kokkos::ALL, Kokkos::ALL,
                          Kokkos::ALL);
 }
 
@@ -173,7 +173,7 @@ KOKKOS_INLINE_FUNCTION ViewUnmanaged<ScalarType[DIM5], MemSpace>
 subview(ViewType<ScalarType * [DIM1][DIM2][DIM3][DIM4][DIM5], MemSpace,
                  Properties...> v_in,
         int ie, int idim1, int idim2, int idim3, int idim4) {
-  return Kokkos::subview(v_in, ie, idim1, idim2, idim3, idim4, Kokkos::ALL);
+  return ViewUnmanaged<ScalarType[DIM5], MemSpace>(v_in, ie, idim1, idim2, idim3, idim4, Kokkos::ALL);
 }
 
 template <typename ScalarType, int DIM1, int DIM2, int DIM3,
@@ -182,7 +182,7 @@ KOKKOS_INLINE_FUNCTION ViewUnmanaged<ScalarType * [DIM1][DIM2][DIM3], MemSpace>
 subview(ViewType<ScalarType ** [DIM1][DIM2][DIM3], MemSpace,
                  Properties...> v_in,
         int ie) {
-  return Kokkos::subview(v_in, ie, Kokkos::ALL, Kokkos::ALL, Kokkos::ALL,
+  return ViewUnmanaged<ScalarType[DIM1][DIM2][DIM3], MemSpace>(v_in, ie, Kokkos::ALL, Kokkos::ALL, Kokkos::ALL,
                          Kokkos::ALL);
 }
 
@@ -192,7 +192,7 @@ KOKKOS_INLINE_FUNCTION ViewUnmanaged<ScalarType * [DIM1][DIM2][DIM3][DIM4], MemS
 subview(ViewType<ScalarType ** [DIM1][DIM2][DIM3][DIM4], MemSpace,
                  Properties...> v_in,
         int ie) {
-  return Kokkos::subview(v_in, ie, Kokkos::ALL, Kokkos::ALL, Kokkos::ALL,
+  return ViewUnmanaged<ScalarType[DIM1][DIM2][DIM3][DIM4], MemSpace>(v_in, ie, Kokkos::ALL, Kokkos::ALL, Kokkos::ALL,
                          Kokkos::ALL, Kokkos::ALL);
 }
 
@@ -202,7 +202,7 @@ KOKKOS_INLINE_FUNCTION ViewUnmanaged<ScalarType[DIM1][DIM2][DIM3], MemSpace>
 subview(ViewType<ScalarType ** [DIM1][DIM2][DIM3], MemSpace,
                  Properties...> v_in,
         int ie, int remap_idx) {
-  return Kokkos::subview(v_in, ie, remap_idx, Kokkos::ALL, Kokkos::ALL,
+  return ViewUnmanaged<ScalarType[DIM1][DIM2][DIM3], MemSpace>(v_in, ie, remap_idx, Kokkos::ALL, Kokkos::ALL,
                          Kokkos::ALL);
 }
 
@@ -212,7 +212,7 @@ KOKKOS_INLINE_FUNCTION ViewUnmanaged<ScalarType[DIM3], MemSpace>
 subview(ViewType<ScalarType ** [DIM1][DIM2][DIM3], MemSpace,
                  Properties...> v_in,
         int ie, int remap_idx, int idim1, int idim2) {
-  return Kokkos::subview(v_in, ie, remap_idx, idim1, idim2, Kokkos::ALL);
+  return ViewUnmanaged<ScalarType[DIM3], MemSpace>(v_in, ie, remap_idx, idim1, idim2, Kokkos::ALL);
 }
 
 template <typename ScalarType, int DIM1, int DIM2, int DIM3, int DIM4,
@@ -221,7 +221,7 @@ KOKKOS_INLINE_FUNCTION ViewUnmanaged<ScalarType[DIM3][DIM4], MemSpace>
 subview(ViewType<ScalarType ** [DIM1][DIM2][DIM3][DIM4], MemSpace,
                  Properties...> v_in,
         int ie, int remap_idx, int idim1, int idim2) {
-  return Kokkos::subview(v_in, ie, remap_idx, idim1, idim2, Kokkos::ALL,
+  return ViewUnmanaged<ScalarType[DIM3][DIM4], MemSpace>(v_in, ie, remap_idx, idim1, idim2, Kokkos::ALL,
                          Kokkos::ALL);
 }
 
@@ -231,7 +231,7 @@ KOKKOS_INLINE_FUNCTION ViewUnmanaged<ScalarType[DIM1][DIM2][DIM3][DIM4], MemSpac
 subview(ViewType<ScalarType ** [DIM1][DIM2][DIM3][DIM4], MemSpace,
                  Properties...> v_in,
         int ie, int idim0) {
-  return Kokkos::subview(v_in, ie, idim0, Kokkos::ALL, Kokkos::ALL,
+  return ViewUnmanaged<ScalarType[DIM1][DIM2][DIM3][DIM4], MemSpace>(v_in, ie, idim0, Kokkos::ALL, Kokkos::ALL,
                          Kokkos::ALL, Kokkos::ALL);
 }
 
