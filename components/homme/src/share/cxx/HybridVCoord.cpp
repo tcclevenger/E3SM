@@ -50,10 +50,10 @@ void HybridVCoord::init(const F90Real ps0_in,
   HostViewUnmanaged<const F90Real[NUM_PHYSICAL_LEV]> host_hybrid_bm(hybrid_bm_ptr);
 
   // Copy inputs into class members
-  Kokkos::deep_copy(hybrid_ai, host_hybrid_ai);
-  Kokkos::deep_copy(hybrid_bi, host_hybrid_bi);
-  Kokkos::deep_copy(am_unpacked, host_hybrid_am);
-  Kokkos::deep_copy(bm_unpacked, host_hybrid_bm);
+  sync_to_device(host_hybrid_ai, hybrid_ai);
+  sync_to_device(host_hybrid_bi, hybrid_bi);
+  sync_to_device(host_hybrid_am, am_unpacked);
+  sync_to_device(host_hybrid_bm, bm_unpacked);
 
   // i don't think this saves us much now
   {

@@ -206,16 +206,25 @@ static void push_results_to_f90_tl_free (F90Ptr &elem_state_ps_v_ptr,
   Tracers &tracers = c.get<Tracers>();
   const int num_elems = state.num_elems();
 
-  // F90 ptrs to arrays (np,np,num_time_levels,nelemd) can be stuffed directly
-  // in an unmanaged view
-  // with scalar Real*[NUM_TIME_LEVELS][NP][NP] (with runtime dimension nelemd)
+  auto ps_v_host = Kokkos::create_mirror_view(state.m_ps_v);
+  Kokkos::deep_copy(ps_v_host, state.m_ps_v);
+
+  // F90 ptrs to arrays (np,np,num_time_levels,num_elems) can be stuffed directly
+  // in an unmanaged view with scalar F90Real*[NUM_TIME_LEVELS][NP][NP]
+  // (with runtime dimension num_elems)
   HostViewUnmanaged<F90Real * [NUM_TIME_LEVELS][NP][NP]> ps_v_f90(
       elem_state_ps_v_ptr, num_elems);
 
-  auto ps_v_host = Kokkos::create_mirror_view(state.m_ps_v);
-
-  Kokkos::deep_copy(ps_v_host, state.m_ps_v);
+#if HOMMEXX_SINGLE_PREC
+  // For single precision, deep_copy cannot be used
+  Kokkos::parallel_for(
+    Kokkos::MDRangePolicy(Kokkos::DefaultHostExecutionSpace(), {0, 0, 0, 0}, {num_elems, NUM_TIME_LEVELS, NP, NP}),
+    KOKKOS_LAMBDA(const int ie, const int it, const int igp, const int jgp) {
+      ps_v_f90(ie,it,igp,jgp) = static_cast<F90Real>(ps_v_host(ie,it,igp,jgp));
+    });
+#else
   Kokkos::deep_copy(ps_v_f90, ps_v_host);
+#endif
 
   ElementsDerivedState &derived = c.get<ElementsDerivedState>();
   sync_to_host(derived.m_omega_p,

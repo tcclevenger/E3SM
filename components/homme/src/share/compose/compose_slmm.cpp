@@ -352,7 +352,7 @@ void slmm_query_bufsz (homme::Int* sendsz, homme::Int* recvsz) {
   }
 }
 
-void slmm_init_plane (homme::Real Sx, homme::Real Sy, homme::Real Lx, homme::Real Ly) {
+void slmm_init_plane (double Sx, double Sy, double Lx, double Ly) {
   slmm_assert(homme::g_advecter);
   homme::g_advecter->init_plane(Sx, Sy, Lx, Ly);
 }

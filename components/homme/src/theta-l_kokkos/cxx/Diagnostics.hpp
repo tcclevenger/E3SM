@@ -259,6 +259,19 @@ private:
   HostViewUnmanaged<F90Real*[NUM_DIAG_TIMES][QSIZE_D][NP][NP]> h_Qmass_f90;
   HostViewUnmanaged<F90Real*                [QSIZE_D][NP][NP]> h_Q1mass_f90;
 
+#if HOMMEXX_SINGLE_PREC
+  // We need host copies of views when running with hommexx single prec since
+  // F90 data is always double prec, and Kokkos:deep_copy doesn't support
+  // copying between double and float views.
+  HostViewManaged<Real*[NUM_DIAG_TIMES][NP][NP]> h_IEner_c;
+  HostViewManaged<Real*[NUM_DIAG_TIMES][NP][NP]> h_KEner_c;
+  HostViewManaged<Real*[NUM_DIAG_TIMES][NP][NP]> h_PEner_c;
+
+  HostViewManaged<Real*[NUM_DIAG_TIMES][QSIZE_D][NP][NP]> h_Qvar_c;
+  HostViewManaged<Real*[NUM_DIAG_TIMES][QSIZE_D][NP][NP]> h_Qmass_c;
+  HostViewManaged<Real*                [QSIZE_D][NP][NP]> h_Q1mass_c;
+#endif
+
   ExecViewManaged<Real*[NUM_DIAG_TIMES][NP][NP]> d_IEner;
   ExecViewManaged<Real*[NUM_DIAG_TIMES][NP][NP]> d_KEner;
   ExecViewManaged<Real*[NUM_DIAG_TIMES][NP][NP]> d_PEner;
