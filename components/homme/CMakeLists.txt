@@ -112,6 +112,9 @@ IF (${HOMME_QUAD_PREC})
   ENDIF()
 ENDIF ()
 
+# Default use double precision
+OPTION(HOMMEXX_SINGLE_PREC "Use single precision for Homme::Real in CXX code." FALSE)
+
 # Some options for conditional builds
 OPTION(BUILD_HOMME_SWEQX "Shallow water equations FEM" ON)
 OPTION(BUILD_HOMME_PREQX "Primitive equations FEM" ON)
@@ -174,6 +177,19 @@ ENDIF ()
 IF (HOMME_USE_CXX)
   MESSAGE(STATUS "This configuration of HOMME requires a C++ compiler")
   ENABLE_LANGUAGE(CXX)
+ENDIF ()
+
+# Checks for single precision
+IF (HOMMEXX_SINGLE_PREC)
+  IF (BUILD_HOMME_PREQX_KOKKOS)
+    MESSAGE(FATAL_ERROR
+      "BUILD_HOMME_PREQX_KOKKOS does not support HOMMEXX_SINGLE_PREC. "
+      "Disable one of these options.")
+  ELSEIF (NOT BUILD_HOMME_THETA_KOKKOS)
+    MESSAGE(STATUS
+      "HOMMEXX_SINGLE_PREC is ON but BUILD_HOMME_THETA_KOKKOS is OFF, "
+      "so no build is actually using single precision real type.")
+  ENDIF ()
 ENDIF ()
 
 IF (HOMME_USE_KOKKOS)

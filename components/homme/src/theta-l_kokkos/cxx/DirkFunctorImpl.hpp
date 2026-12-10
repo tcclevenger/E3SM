@@ -209,9 +209,17 @@ struct DirkFunctorImpl {
     const int nvec = npack;
     const int maxiter = 20;
 #ifdef HOMMEXX_BFB_TESTING
-    const Real deltatol = 1e-6; // In bfb testing, use coarse tolerance, due to zeroulp calls
+#if HOMMEXX_SINGLE_PREC
+    const Real deltatol = 1e-3; // In bfb testing, use coarse tolerance, due to zeroulp calls
 #else
-    const Real deltatol = 1e-11; // exit if newton increment < deltatol
+    const Real deltatol = 1e-6; // In bfb testing, use coarse tolerance, due to zeroulp calls
+#endif
+#else
+#if HOMMEXX_SINGLE_PREC
+    Real deltatol = 1e-5; // exit if newton increment < deltatol
+#else
+    Real deltatol = 1e-11; // exit if newton increment < deltatol
+#endif
 #endif
 
     const auto work = m_work;

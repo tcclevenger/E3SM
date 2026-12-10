@@ -21,10 +21,17 @@
 
 namespace Homme {
 
-// Usual typedef for real scalar type
+// Usual typedef for real scalar type. C data can be
+// double or single precision, depending on the build.
+#if HOMMEXX_SINGLE_PREC
+using Real = float;
+#else
 using Real = double;
+#endif
 using RCPtr = Real *const;
 using CRCPtr = const Real *const;
+
+// F90 data is always double precision
 using F90Real = double;
 using F90Ptr = double *const; // Using this in a function signature emphasizes
                               // that the ordering is Fortran

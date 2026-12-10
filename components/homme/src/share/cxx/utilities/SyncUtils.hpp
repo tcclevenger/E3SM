@@ -664,6 +664,38 @@ sync_to_device(Source_T source, Dest_T dest)
   Kokkos::deep_copy(dest, dest_mirror);
 }
 
+template <typename Source_T, typename Dest_T>
+typename std::enable_if
+  <
+    (host_view_mappable<Source_T, F90Real[NUM_PHYSICAL_LEV]>::value &&
+     exec_view_mappable<Dest_T, Real[NUM_PHYSICAL_LEV]>::value),
+    void
+  >::type
+sync_to_device(Source_T source, Dest_T dest)
+{
+  typename Dest_T::host_mirror_type dest_mirror = Kokkos::create_mirror_view(dest);
+  for (int level = 0; level < NUM_PHYSICAL_LEV; ++level) {
+    dest_mirror(level) = source(level);
+  }
+  Kokkos::deep_copy(dest, dest_mirror);
+}
+
+template <typename Source_T, typename Dest_T>
+typename std::enable_if
+  <
+    (host_view_mappable<Source_T, F90Real[NUM_INTERFACE_LEV]>::value &&
+     exec_view_mappable<Dest_T, Real[NUM_INTERFACE_LEV]>::value),
+    void
+  >::type
+sync_to_device(Source_T source, Dest_T dest)
+{
+  typename Dest_T::host_mirror_type dest_mirror = Kokkos::create_mirror_view(dest);
+  for (int level = 0; level < NUM_INTERFACE_LEV; ++level) {
+    dest_mirror(level) = source(level);
+  }
+  Kokkos::deep_copy(dest, dest_mirror);
+}
+
 // These last two sync_to_host deal with views with NUM_INTERFACE_LEV levels on host,
 // and either copy the whole view from a view with NUM_LEV_P level packs (1st version) ,
 // or copy only the first NUM_PHYSICAL_LEV from a view with NUM_LEV level packs (2nd version)

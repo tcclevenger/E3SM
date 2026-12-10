@@ -203,7 +203,7 @@ public:
     switch (b.np) {
     case 2: {
       ge[0] = -0.5;
-      ge[1] =  0.5;
+      ge[1] = 0.5;
     } break;
     case 3: {
       const Real x2p = 2*x;
